@@ -181,8 +181,7 @@ function aRep(){const c={};Object.values(slots).forEach(s=>{if(!s.code)return;c[
 function aSet(){return `<div class="card"><h2>Booking and cancelling cutoff</h2><label for="co">Close booking and cancelling this many hours before the operation</label><input id="co" type="number" min="0" max="72" value="${cfg.cutoff}"><button class="btn b" style="margin-top:12px" onclick="saveCfg()">Save setting</button></div><div class="card"><h2>Starter data</h2><p class="mute" style="font-size:13.5px">Loads the sample operations and the 12 students on the allowed list. Use once on an empty site.</p><button class="btn" onclick="seedData()">Load starter data</button></div>`}
 async function saveCfg(){const v=+$('#co').value;if(!(v>=0))return;try{await db.doc('config/main').set({cutoff:v});toast('Setting saved')}catch(e){toast('Could not save.')}}
 init();render();
-</script></body></html>
-// Import the functions you need from the SDKs you need
+ // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 // TODO: Add SDKs for Firebase products that you want to use
@@ -203,3 +202,4 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
+</script></body></html>
